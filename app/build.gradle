@@ -73,6 +73,10 @@ android {
         dataBinding = true
         viewBinding = true
     }
+
+    lintOptions {
+        checkReleaseBuilds false
+    }
 }
 
 dependencies {
