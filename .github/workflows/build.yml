@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -25,7 +25,7 @@ jobs:
           packages: 'platform-tools platforms;android-30 build-tools;29.0.3'
 
       # Gradle 6.7.1 (wrapper) does not support JDK 17
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '11'
@@ -35,7 +35,7 @@ jobs:
       - name: Generate CI config stubs
         run: |
           cat > apikey.properties <<'EOF'
-          GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY || 'ci-dummy-key' }}
+          GOOGLE_API_KEY="${{ secrets.GOOGLE_API_KEY || 'ci-dummy-key' }}"
           EOF
           cat > app/google-services.json <<'EOF'
           {
